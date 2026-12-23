@@ -1,0 +1,33 @@
+name: Portfolio checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      GRADIO_ANALYTICS_ENABLED: "False"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip check
+      - run: python -m unittest -v
+
+      - name: Audit resolved dashboard dependencies
+        run: |
+          python -m pip install pip==26.3.1
+          python -m pip list --format=freeze > resolved.txt
+          python -m venv "$RUNNER_TEMP/audit-venv"
+          "$RUNNER_TEMP/audit-venv/bin/python" -m pip install pip-audit==2.10.1
+          if [[ "$(date -u +%F)" < "2026-12-29" ]]; then
+            echo "::warning::Temporary exception for CVE-2026-137940"
+            "$RUNNER_TEMP/audit-venv/bin/python" -m pip_audit -r resolved.txt --no-deps --disable-pip --ignore-vuln CVE-2026-137940
+          else
+            "$RUNNER_TEMP/audit-venv/bin/python" -m pip_audit -r resolved.txt --no-deps --disable-pip
+          fi

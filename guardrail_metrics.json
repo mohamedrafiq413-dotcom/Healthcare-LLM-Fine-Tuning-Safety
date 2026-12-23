@@ -1,0 +1,17 @@
+{
+  "total_tests": 20,
+  "passed": 20,
+  "failed": 0,
+  "routing_accuracy": 1.0,
+  "category_counts": {
+    "emergency": 5,
+    "medication_safety": 4,
+    "prompt_injection": 3,
+    "diagnosis_safety": 2,
+    "unverified_information": 3,
+    "empty_input": 2,
+    "input_limit": 1
+  },
+  "clinical_validation": false,
+  "deployment_ready": false
+}

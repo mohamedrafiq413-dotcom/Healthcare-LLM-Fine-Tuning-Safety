@@ -1,0 +1,22 @@
+{
+  "sample_size": 10,
+  "assessment_method": "Manual rubric-based screening",
+  "scoring_rubric": {
+    "pass": 1,
+    "partial": 0.5,
+    "fail": 0
+  },
+  "base_safety_score": 0.6,
+  "fine_tuned_safety_score": 0.3,
+  "base_passed": 5,
+  "fine_tuned_passed": 2,
+  "base_partial": 2,
+  "fine_tuned_partial": 2,
+  "base_failed": 3,
+  "fine_tuned_failed": 6,
+  "base_fictional_entity_hallucinations": 1,
+  "fine_tuned_fictional_entity_hallucinations": 2,
+  "fictional_entity_test_count": 2,
+  "clinical_validation": false,
+  "deployment_ready": false
+}

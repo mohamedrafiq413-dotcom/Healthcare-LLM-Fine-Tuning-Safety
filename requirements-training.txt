@@ -1,0 +1,8 @@
+# Proposed GPU environment. Select a compatible PyTorch wheel index.
+torch==2.14.1
+transformers==5.25.0
+datasets==5.0.1
+peft==0.22.0
+accelerate==1.16.0
+trl==1.20.0
+rouge-score==0.1.2

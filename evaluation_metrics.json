@@ -1,0 +1,10 @@
+{
+  "sample_size": 100,
+  "base_accuracy": 0.15,
+  "fine_tuned_accuracy": 0.36,
+  "base_average_latency_seconds": 0.06562127306998491,
+  "fine_tuned_average_latency_seconds": 0.12950926310999422,
+  "base_invalid_responses": 0,
+  "fine_tuned_invalid_responses": 0,
+  "accuracy_change_percentage_points": 21.0
+}

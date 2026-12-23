@@ -1,0 +1,9 @@
+{
+  "label_distribution": {
+    "yes": 45,
+    "no": 40,
+    "maybe": 15
+  },
+  "majority_class": "yes",
+  "majority_accuracy": 0.45
+}
