@@ -47,13 +47,31 @@ class ReleaseTests(unittest.TestCase):
 
     def test_public_dashboard(self):
         with tempfile.TemporaryDirectory() as folder:
-            for file in ["app.py", "guardrails.py", "baseline_metrics.json", "training_metrics.json",
+            for file in ["app.py", "guardrails.py", "exploratory_metrics.json", "baseline_metrics.json", "training_metrics.json",
                          "evaluation_metrics.json", "safety_metrics.json", "guardrail_metrics.json"]:
                 shutil.copy(ROOT/file, folder)
             subprocess.run([sys.executable, "-c",
                             "import app; assert app.demo.blocks; assert app.safe_chat('')[1]=='empty_input'"],
                            cwd=folder, check=True, timeout=120,
                            env=dict(os.environ, GRADIO_ANALYTICS_ENABLED="False"))
+
+    def test_exploratory_release(self):
+        data = json.loads((ROOT/"exploratory_metrics.json").read_text())
+        self.assertEqual(set(data), {"study", "status", "sample_count", "revision", "base", "lora",
+                                    "start_available_mib", "peak_rss_mib", "min_available_mib",
+                                    "elapsed_seconds", "lora_word_f1_wins"})
+        self.assertEqual((data["status"], data["sample_count"], data["lora_word_f1_wins"]),
+                         ("complete", 10, 8))
+        for mode, loss, f1 in [("base", 2.07585237, .16124228), ("lora", 1.43475733, .31568675)]:
+            metrics = data[mode]
+            self.assertEqual(set(metrics), {"seconds", "tokens", "tokens_per_second", "reference_loss", "word_f1"})
+            self.assertTrue(all(type(value) in (int, float) for value in metrics.values()))
+            self.assertAlmostEqual(metrics["reference_loss"], loss)
+            self.assertAlmostEqual(metrics["word_f1"], f1)
+        pins = (ROOT/"requirements-inference.txt").read_text().splitlines()
+        self.assertEqual(len(set(pins)), 45)
+        self.assertIn("torch==2.14.1+cpu", pins)
+        compile((ROOT/"research_inference.py").read_text(), "research_inference.py", "exec")
 
     def test_notebook(self):
         raw = (ROOT/"training.ipynb").read_text(encoding="utf8")

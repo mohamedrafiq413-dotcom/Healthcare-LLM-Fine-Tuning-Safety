@@ -1,0 +1,25 @@
+{
+  "study": "Exploratory MedQuAD validation, seed 42",
+  "start_available_mib": 7936,
+  "status": "complete",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "peak_rss_mib": 2942,
+  "min_available_mib": 5172,
+  "elapsed_seconds": 202.297,
+  "base": {
+    "seconds": 5.812599999999998,
+    "tokens": 64,
+    "tokens_per_second": 11.035947900820668,
+    "reference_loss": 2.075852370262146,
+    "word_f1": 0.16124227923915652
+  },
+  "lora": {
+    "seconds": 6.487400000000003,
+    "tokens": 64,
+    "tokens_per_second": 9.917349099253343,
+    "reference_loss": 1.4347573280334474,
+    "word_f1": 0.31568675269503105
+  },
+  "sample_count": 10,
+  "lora_word_f1_wins": 8
+}

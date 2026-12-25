@@ -17,6 +17,7 @@ training = load_json("training_metrics.json")
 safety = load_json("safety_metrics.json")
 guardrails = load_json("guardrail_metrics.json")
 baseline = load_json("baseline_metrics.json")
+cpu = load_json("exploratory_metrics.json")
 
 
 def safe_chat(question):
@@ -67,7 +68,7 @@ with gr.Blocks(title="Healthcare LLM Research Lab") as demo:
 
     with gr.Tab("Evaluation Dashboard"):
 
-        gr.Markdown("## PubMedQA ? 100 questions")
+        gr.Markdown("## Historical results | PubMedQA (100 questions) and manual safety (10 prompts)")
 
         gr.Markdown(
             f"Accuracy rose {evaluation['accuracy_change_percentage_points']:.0f} percentage points. "
@@ -112,6 +113,21 @@ with gr.Blocks(title="Healthcare LLM Research Lab") as demo:
             "**Limitations:** Small evaluation samples, "
             "low absolute benchmark accuracy, "
             "rule-based safety routing and no clinical validation."
+        )
+
+    with gr.Tab("Exploratory CPU research"):
+        gr.Markdown(
+            f"## MedQuAD validation | {cpu['sample_count']} paired samples\n"
+            "Word F1 measures word overlap. Lower reference loss means the model assigned "
+            "higher probability to reference tokens. Neither metric establishes clinical "
+            "correctness or safety. Historical PubMedQA and safety scores remain separate."
+        )
+        gr.Dataframe(
+            headers=["Mean per sample", "Base", "LoRA"],
+            value=[[label, f"{cpu['base'][key]:.4f}", f"{cpu['lora'][key]:.4f}"]
+                   for label, key in [("Reference loss", "reference_loss"), ("Word F1", "word_f1"),
+                                      ("Generation time (s)", "seconds"), ("Tokens/s", "tokens_per_second")]],
+            interactive=False
         )
 
     gr.Markdown(

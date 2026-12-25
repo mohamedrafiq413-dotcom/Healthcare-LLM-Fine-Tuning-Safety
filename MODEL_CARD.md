@@ -18,3 +18,9 @@ Accuracy rose from 15% to 36% (+21 percentage points), below the 45% always-yes 
 ## Reproduction limits
 
 Exact upstream revisions were not captured. Dataset drift, truncation and possible pretraining overlap limit interpretation. The historical environment recorded torch 2.14.1+cu130 and transformers 5.24.1. The proposed requirements use the public torch 2.14.1 version and transformers 5.25.0 following dependency review. GPU compatibility and training have not been retested. Verify upstream access and licensing before reuse.
+
+## Exploratory CPU comparison
+
+The [separate validation run](exploratory_metrics.json) used Qwen revision 7ae557604adf67be50417f59c2c2f167def9a775 with four CPU threads, float32 and seed 42. Python sampled ten of 200 MedQuAD validation records without replacement. The first pair served as the smoke test. The fixed script checks the guardrail route before scoring each pair and exposes no interactive generation.
+
+For each prompt, the adapter ran disabled first and enabled second. The prompt was masked for reference loss, with the combined sequence capped at 512 tokens. Greedy generation allowed 64 new tokens. Word F1 counts shared lowercase word occurrences against the truncated reference. Mean loss fell from 2.0759 to 1.4348 and mean word F1 rose from 0.1612 to 0.3157. Validation reuse, truncation and fixed order limit interpretation. These metrics cannot establish factual accuracy, clinical benefit or safety. Historical benchmark and manual safety results remain unchanged.

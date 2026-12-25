@@ -22,3 +22,6 @@
 /.github/workflows/*
 !/.github/workflows/ci.yml
 !/SECURITY.md
+!/research_inference.py
+!/requirements-inference.txt
+!/exploratory_metrics.json
